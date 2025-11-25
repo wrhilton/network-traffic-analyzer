@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Traffic Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌐 Network Traffic Analyzer</h1>
+            <div class="controls">
+                <button id="startBtn" class="btn btn-start">Start Capture</button>
+                <button id="stopBtn" class="btn btn-stop" disabled>Stop Capture</button>
+                <button id="resetBtn" class="btn btn-reset">Reset Stats</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Status Bar -->
+        <section class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Status:</span>
+                <span id="status" class="status-value stopped">Stopped</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Interface:</span>
+                <span id="interface" class="status-value">default</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Packets Captured:</span>
+                <span id="totalPackets" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Packet Rate:</span>
+                <span id="packetRate" class="status-value">0 pps</span>
+            </div>
+        </section>
+
+        <!-- Statistics Dashboard -->
+        <section class="dashboard">
+            <div class="dashboard-grid">
+                <!-- Protocol Distribution -->
+                <div class="card">
+                    <h2>Protocol Distribution</h2>
+                    <canvas id="protocolChart"></canvas>
+                </div>
+
+                <!-- Network Traffic -->
+                <div class="card">
+                    <h2>Network Traffic Rate</h2>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+
+                <!-- Top Talkers -->
+                <div class="card">
+                    <h2>Top Talkers (Source IPs)</h2>
+                    <div id="topTalkers" class="list-container">
+                        <p class="no-data">No data available</p>
+                    </div>
+                </div>
+
+                <!-- Top Ports -->
+                <div class="card">
+                    <h2>Top Destination Ports</h2>
+                    <div id="topPorts" class="list-container">
+                        <p class="no-data">No data available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Packets -->
+        <section class="packets-section">
+            <div class="card">
+                <h2>Recent Packets</h2>
+                <div class="table-container">
+                    <table id="packetsTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Protocol</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Size</th>
+                                <th>Info</th>
+                            </tr>
+                        </thead>
+                        <tbody id="packetsBody">
+                            <tr>
+                                <td colspan="6" class="no-data">No packets captured yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DNS Queries -->
+        <section class="dns-section">
+            <div class="card">
+                <h2>Recent DNS Queries</h2>
+                <div class="table-container">
+                    <table id="dnsTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Source IP</th>
+                                <th>Domain Query</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dnsBody">
+                            <tr>
+                                <td colspan="3" class="no-data">No DNS queries captured yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suspicious Activity -->
+        <section class="suspicious-section">
+            <div class="card alert-card">
+                <h2>⚠️ Suspicious Activity</h2>
+                <div id="suspiciousActivity" class="list-container">
+                    <p class="no-data">No suspicious activity detected</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Network Traffic Analyzer | Real-time packet capture and analysis</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
